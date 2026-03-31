@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="Eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nina Hotel Island South</title>
+    <style>
+        /* 全局設定 */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            width: 2160px;
+            height: 3840px;
+            overflow: hidden;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        /* 四層布局 */
+        .header {
+            height: 300px;
+            background: #173F3F;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0px 0px;
+        }
+        
+        .info-panel {
+            height: 700px;
+            display: flex;
+            background-color: #fff;
+        }
+        
+         .promo-panel {
+            height: 1940px;
+            background-color: #222;
+            position: relative;
+        }
+        
+        .weather-panel {
+            height: 900px;
+           /* background: linear-gradient(to bottom, #e6f2ff, #cce6ff); */
+		   background:#173F3F;
+            padding: 170px 0;
+        }
+        
+        /* 日期時間樣式 */
+        .datetime {
+            text-align: center;
+			 margin-bottom: -50px;
+			 padding: 0px 60px;
+        }
+        
+        .date {
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .time {
+            font-size: 50px;
+            font-weight: bold;
+        }
+        
+        /* Logo樣式 */
+        .logo img {
+            height: 500px;
+            max-width: 700px;
+            object-fit: contain;
+			padding: 0px -61px;
+        }
+        
+        /* 資訊面板樣式 */
+        .facilities {
+            width: 50%;
+            padding: 40px;
+            overflow-y: auto;
+			background-color: #173F3F;
+            border-right: 3px dashed ;
+        }
+        
+        .announcements {
+            width: 50%;
+            padding: 40px;
+            overflow-y: auto;
+            background-color: #173F3F;
+        }
+        
+        .section-title {
+            font-size: 60px;
+            color: #1a2a6c;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1a2a6c;
+        }
+        
+        .announcements .section-title {
+            color: #cc3300;
+            border-bottom-color: #cc3300;
+        }
+        
+        .floor {
+            margin-bottom: 40px;
+        }
+        
+        .floor-title {
+            font-size: 48px;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+          .floor-number {
+            display: inline-flex;
+            justify-content: left;
+            align-items: center;
+            width: 250px;
+            height: 90px;
+            background-color: ;
+            color: #FFF0EB;
+            border-radius: 50%;
+            margin-right: 20px;
+            font-size: 50px;
+            font-weight: bold;
+        }
+        
+        .facility-list {
+            list-style-type: none;
+            font-size: 40px;
+            padding-left: 80px;
+        }
+        
+        .facility-list li {
+            margin-bottom: 25px;
+            position: relative;
+            line-height: 1.4;
+        }
+        
+        .facility-list li:before {
+            content: "";
+            position: absolute;
+            left: -50px;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background-color: #ff9900;
+            border-radius: 50%;
+        }
+        
+		
+		
+        .announcement-item {
+            background-color: #D8C6B8;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #cc3300;
+            position: relative;
+            white-space: pre-line; /* 允許換行 */
+        }
+        
+        .announcement-title {
+            font-size: 55px;
+            color: #173F3F;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .announcement-icon {
+            font-size: 50px;
+            margin-right: 20px;
+        }
+        
+        .announcement-content {
+            font-size: 55px;
+            line-height: 1.5;
+            color: #D8C6B8;
+		    font-weight: bold;
+        }
+        
+        .edit-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #173F3F;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        /* 推廣Slide Show樣式 */
+        .slideshow {
+           width: 2160px;
+            height: 2010px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+        
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 40px;
+            font-size: 60px;
+            text-align: center;
+        }
+        
+        /* 天氣預報樣式 */
+        .weather-container {
+            width: 90%;
+            margin: 0 auto;
+        }
+        
+        .weather-title {
+            font-size: 70px;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #1a2a6c;
+            font-weight: bold;
+        }
+        
+        .forecast-container {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+           .forecast-day {
+            background: #D8C6B8;
+            border-radius: 15px;
+            padding: 60px 10px;
+            width: 22%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .forecast-date {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #cc3300;
+        }
+        
+        .forecast-weekday {
+            font-size: 40px;
+            color: #1a2a6c;
+            margin-bottom: 10px;
+        }
+        
+        .weather-icon {
+            width: 200px;
+            height: 200px;
+            margin: 10px auto;
+        }
+        
+        .temp {
+            font-size: 60px;
+            font-weight: bold;
+            margin: 20px 0;
+            color: #1a2a6c;
+        }
+        
+        .weather-desc {
+            font-size: 40px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        /* 管理按鈕樣式 */
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #173F3F;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* 管理面板樣式 */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            z-index: 1001;
+            width: 80%;
+            max-width: 1000px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .admin-panel h2 {
+            font-size: 40px;
+            color: #1a2a6c;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .tab-container {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: #ddd;
+            margin-right: 10px;
+            cursor: pointer;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .tab.active {
+            background: #1a2a6c;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .upload-area {
+            border: 3px dashed #ccc;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: #1a2a6c;
+        }
+        
+        .upload-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #1a2a6c;
+        }
+        
+        .promo-list {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 30px;
+        }
+        
+        .promo-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .promo-item img {
+            width: 100px;
+            height: 60px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .promo-item .delete-btn {
+            margin-left: auto;
+            background: #cc3300;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        
+        .close-btn {
+            display: block;
+            margin: 0 auto;
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 20px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+        
+        /* 編輯表單樣式 */
+        .edit-form {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .edit-form textarea {
+            width: 100%;
+            height: 150px;
+            font-size: 35px;
+            padding: 10px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .edit-form button {
+            background: #2e7d32;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        /* 自定義滾動條 */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #FFFFFF;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <!-- 第一層 - 日期時間與Logo -->
+    <div class="header">
+        <div class="logo">
+           <img src="\Users\lamhoming\Downloads\demods\DS\Nina_Hotel_IS_Bil_White_final_01.png" alt="">
+        </div>
+        <div class="datetime">
+		<img src="\Users\lamhoming\Downloads\demods\DS\No_01_Standby_Signal_Copy.png" alt="">
+            <div class="date" id="current-date"></div>
+            <div class="time" id="current-time"></div>
+        </div>
+    </div>
+    
+    <!-- 第二層 - 樓層設施與活動告示 -->
+    <div class="info-panel">
+        <div class="facilities">
+          <!--  <h2 class="section-title">樓層設施導覽</h2> -->
+            
+            <div class="floor">
+                <div class="floor-title">
+                    <span class="floor-number">1/F -37/F</span>
+                    <span>Gym & Pool / VIP Rooms</span>
+                </div>
+              
+            </div>
+            
+            <div class="floor">
+                <div class="floor-title">
+                    <span class="floor-number">P6</span>
+                    <span>Guest Floors</span>
+                </div>
+				 </div>
+				
+                <div class="floor">
+			<div class="floor-title">
+                    <span class="floor-number">P5</span>
+                     <span>Hotel Lobby</span>
+                </div>
+				    </div>
+				
+				
+				<div class="floor">
+				<div class="floor-title">
+                    <span class="floor-number">P4</span>
+                     <span>Hotel Main Entrance</span>
+                </div>
+				
+				</div>
+				
+				<div class="floor">
+				<div class="floor-title">
+                    <span class="floor-number">P4</span>
+                     <span>I-O-N</span>
+                </div>
+ </div>
+				
+				
+				
+			
+        </div>
+        
+        <div class="announcements">
+           <!-- <h2 class="section-title">活動告示</h2> -->
+            
+            <div class="announcement-item" id="announcement-1">
+			
+                <button class="edit-btn" data-id="1">✏️</button>
+                <h3 class="announcement-title">
+                    <span class="announcement-icon"></span>
+                    <span>Event</span>
+                </h3>
+                <div class="announcement-content">
+                    
+                </div>
+            </div>
+            
+         <!--   <div class="announcement-item" id="announcement-2">
+                <button class="edit-btn" data-id="2">✏️</button>
+                <h3 class="announcement-title">
+                    <span class="announcement-icon">🍽️</span>
+                    <span>季節限定菜單</span>
+                </h3>
+                <div class="announcement-content">
+                    即日起至12/31，龍苑中餐廳推出"秋之饗宴"季節限定菜單
+                    主廚精選台灣當季食材
+                    包含野生烏魚子、大閘蟹等特色料理
+                    預約專線: 分機1234
+                </div> -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 第三層 - 推廣Slide Show -->
+    <div class="promo-panel">
+        <div class="slideshow" id="slideshow">
+            <!-- Slide內容將由JavaScript動態生成 -->
+        </div>
+    </div>
+    
+    <!-- 第四層 - 天氣預報 -->
+    <div class="weather-panel">
+        <div class="weather-container">
+           <!-- <h2 class="weather-title">四天天氣預報</h2>  -->
+            <div class="forecast-container" id="weather-forecast">
+                <!-- 天氣數據將由JavaScript動態填入 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 管理按鈕 -->
+    <button class="admin-btn" id="admin-btn">⚙️</button>
+    
+    <!-- 管理面板 -->
+    <div class="admin-panel" id="admin-panel">
+        <h2>Nina Hotel Island South</h2>
+        
+        <div class="tab-container">
+            <div class="tab active" data-tab="promo">推廣圖片</div>
+            <div class="tab" data-tab="announcement">活動告示</div>
+        </div>
+        
+        <div class="tab-content active" id="promo-tab">
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📤</div>
+                <p>點擊或拖放圖片到此區域上傳</p>
+                <p>建議尺寸: 1654x1540像素</p>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+            </div>
+            
+            <div class="promo-list" id="promo-list">
+                <!-- 現有圖片列表將由JavaScript動態生成 -->
+            </div>
+        </div>
+        
+        <div class="tab-content" id="announcement-tab">
+            <div class="announcement-list" id="announcement-admin-list">
+                <!-- 活動告示管理將由JavaScript動態生成 -->
+            </div>
+        </div>
+        
+        <button class="close-btn" id="close-btn">關閉</button>
+    </div>
+
+    <script>
+        // 存儲推廣圖片的數組
+        let promoImages = JSON.parse(localStorage.getItem('promoImages')) || [];
+        
+        // 活動告示數據
+        let announcementsData = JSON.parse(localStorage.getItem('announcementsData')) || [
+            {
+                id: 1,
+                icon: "🎉",
+                title: "Event",
+                content: `每週五、六晚間8點至10點，大廳酒吧有現場爵士樂表演
+由知名樂團"藍調之夜"演出
+所有住客可享免費入場
+歡迎提前預約座位`
+            },
+            {
+                id: 2,
+                icon: "🍽️",
+                title: "季節限定菜單",
+                content: `即日起至12/31，龍苑中餐廳推出"秋之饗宴"季節限定菜單
+主廚精選台灣當季食材
+包含野生烏魚子、大閘蟹等特色料理
+預約專線: 分機1234`
+            }
+        ];
+        
+        // 更新日期時間
+        function updateDateTime() {
+            const now = new Date();
+            
+            // 格式化日期
+            const dateOptions = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                weekday: 'long'
+            };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('Eng', dateOptions);
+            
+            // 格式化時間
+            const timeOptions = { 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit',
+                hour12: false
+            };
+            document.getElementById('current-time').textContent = now.toLocaleTimeString('Eng', timeOptions);
+        }
+        
+        // 每秒更新一次時間
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        // 更新Slide Show
+        function updateSlideshow() {
+            const slideshow = document.getElementById('slideshow');
+            slideshow.innerHTML = '';
+            
+            if (promoImages.length === 0) {
+                // 如果沒有圖片，顯示默認內容
+                slideshow.innerHTML = `
+                    <div class="slide active">
+                        <div style="width:100%;height:100%;background:#1a2a6c;display:flex;justify-content:center;align-items:center;color:white;font-size:60px;">
+                            請上傳推廣圖片
+                        </div>
+                      <!--  <div class="slide-caption">
+                            請使用管理面板上傳推廣圖片
+                        </div> -->
+                    </div>
+                `;
+                return;
+            }
+            
+            promoImages.forEach((image, index) => {
+                const slide = document.createElement('div');
+                slide.className = 'slide' + (index === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <img src="${image.url}" alt="推廣圖片">
+                  <!--  <div class="slide-caption">
+                        ${image.caption || '酒店優惠活動'}
+                    </div> -->
+                `;
+                slideshow.appendChild(slide);
+            });
+            
+            // 啟動Slide Show自動輪播
+            startSlideshow();
+        }
+        
+        // Slide Show自動輪播
+        let slideInterval;
+        
+        function startSlideshow() {
+            clearInterval(slideInterval);
+            
+            const slides = document.querySelectorAll('.slide');
+            if (slides.length <= 1) return;
+            
+            let currentSlide = 0;
+            
+            slideInterval = setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 10000);
+        }
+        
+        // 更新圖片列表
+        function updatePromoList() {
+            const promoList = document.getElementById('promo-list');
+            promoList.innerHTML = '';
+            
+            if (promoImages.length === 0) {
+                promoList.innerHTML = '<p>目前沒有推廣圖片</p>';
+                return;
+            }
+            
+            promoImages.forEach((image, index) => {
+                const item = document.createElement('div');
+                item.className = 'promo-item';
+                item.innerHTML = `
+                    <img src="${image.url}" alt="預覽">
+                    <span>${image.name}</span>
+                    <button class="delete-btn" data-index="${index}">刪除</button>
+                `;
+                promoList.appendChild(item);
+            });
+            
+            // 添加刪除按鈕事件
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    promoImages.splice(index, 1);
+                    localStorage.setItem('promoImages', JSON.stringify(promoImages));
+                    updatePromoList();
+                    updateSlideshow();
+                });
+            });
+        }
+        
+        // 圖片上傳處理
+        document.getElementById('upload-area').addEventListener('click', function() {
+            document.getElementById('file-input').click();
+        });
+        
+        // 拖放上傳
+        const uploadArea = document.getElementById('upload-area');
+        
+        uploadArea.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#1a2a6c';
+            this.style.backgroundColor = '#f0f6ff';
+        });
+        
+        uploadArea.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#ccc';
+            this.style.backgroundColor = 'transparent';
+        });
+        
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#ccc';
+            this.style.backgroundColor = 'transparent';
+            
+            if (e.dataTransfer.files.length > 0) {
+                handleImageUpload(e.dataTransfer.files[0]);
+            }
+        });
+        
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            if (this.files.length > 0) {
+                handleImageUpload(this.files[0]);
+                this.value = ''; // 重置input
+            }
+        });
+        
+        function handleImageUpload(file) {
+            if (!file.type.match('image.*')) {
+                alert('請選擇圖片文件');
+                return;
+            }
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                const imageUrl = e.target.result;
+                
+                // 獲取圖片名稱 (去除副檔名)
+                const fileName = file.name.replace(/\.[^/.]+$/, "");
+                
+                // 添加到圖片數組
+                promoImages.unshift({
+                    name: fileName,
+                    url: imageUrl,
+                    caption: fileName
+                });
+                
+                // 保存到本地存儲
+                localStorage.setItem('promoImages', JSON.stringify(promoImages));
+                
+                // 更新UI
+                updatePromoList();
+                updateSlideshow();
+                
+                alert('圖片上傳成功！');
+            };
+            
+            reader.readAsDataURL(file);
+        }
+        
+        // 活動告示管理
+        function updateAnnouncementsAdmin() {
+            const container = document.getElementById('announcement-admin-list');
+            container.innerHTML = '<h3>活動告示管理</h3>';
+            
+            announcementsData.forEach(ann => {
+                container.innerHTML += `
+                    <div class="announcement-item" data-id="${ann.id}">
+                        <h4>${ann.icon} ${ann.title}</h4>
+                        <p style="white-space: pre-line;">${ann.content}</p>
+                        <button class="btn edit-announcement" data-id="${ann.id}">編輯內容</button>
+                        <hr>
+                    </div>
+                `;
+            });
+            
+            // 添加編輯按鈕事件
+            document.querySelectorAll('.edit-announcement').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editAnnouncement(id);
+                });
+            });
+        }
+        
+        // 編輯活動告示
+        function editAnnouncement(id) {
+            const announcement = announcementsData.find(a => a.id === id);
+            if (!announcement) return;
+            
+            const container = document.getElementById('announcement-admin-list');
+            container.innerHTML = `
+                <h3>編輯活動告示</h3>
+                <div class="edit-form">
+                    <input type="text" id="edit-ann-icon" value="${announcement.icon}" class="form-control" placeholder="圖標 (emoji)">
+                    <input type="text" id="edit-ann-title" value="${'Event'}" class="form-control" placeholder="標題">
+                    <textarea id="edit-ann-content" class="form-control" placeholder="內容（可換行）">${announcement.content}</textarea>
+                    <button id="save-announcement" class="btn btn-success" data-id="${announcement.id}">儲存變更</button>
+                    <button id="cancel-edit" class="btn">取消</button>
+                </div>
+            `;
+            
+            document.getElementById('save-announcement').addEventListener('click', function() {
+                const icon = document.getElementById('edit-ann-icon').value.trim();
+                const title = document.getElementById('edit-ann-title').value.trim();
+                const content = document.getElementById('edit-ann-content').value.trim();
+                
+                if (!title || !content) {
+                    alert('請填寫標題和內容');
+                    return;
+                }
+                
+                announcement.icon = icon || '📢';
+                announcement.title = title;
+                announcement.content = content;
+                
+                localStorage.setItem('announcementsData', JSON.stringify(announcementsData));
+                updateAnnouncementsDisplay();
+                updateAnnouncementsAdmin();
+                
+                alert('變更已儲存！');
+            });
+            
+            document.getElementById('cancel-edit').addEventListener('click', function() {
+                updateAnnouncementsAdmin();
+            });
+        }
+        
+        // 更新活動告示顯示
+        function updateAnnouncementsDisplay() {
+            announcementsData.forEach(ann => {
+                const element = document.getElementById(`announcement-${ann.id}`);
+                if (element) {
+                    element.querySelector('.announcement-icon').textContent = ann.icon;
+                    element.querySelector('.announcement-title span:nth-child(2)').textContent = ann.title;
+                    element.querySelector('.announcement-content').textContent = ann.content;
+                }
+            });
+        }
+        
+        // 初始化編輯按鈕
+        function initEditButtons() {
+            document.querySelectorAll('.edit-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.getElementById('admin-panel').style.display = 'block';
+                    document.querySelector('[data-tab="announcement"]').click();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    editAnnouncement(id);
+                });
+            });
+        }
+               // 天氣預報
+        async function fetchWeather() {
+            // 使用OpenWeatherMap API
+            const apiKey = '0d01737fbb863173a6fd42d05d987e55'; // 請替換為您的API key
+            const city = 'HongKong';
+            const url = `https://api.openweathermap.org/data/2.5/forecast?q=${city}&appid=${apiKey}&units=metric&lang=Eng`;
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                displayWeather(data);
+            } catch (error) {
+                console.error('獲取天氣數據失敗:', error);
+                displaySampleWeather();
+            }
+        }
+        
+        function displayWeather(data) {
+            const container = document.getElementById('weather-forecast');
+            container.innerHTML = '';
+            
+            // 獲取今天和未來3天的天氣預報
+            for (let i = 0; i < 4; i++) {
+                // 每3小時一筆數據，取每天中午12點的數據
+                const forecastIndex = i * 8;
+                if (forecastIndex >= data.list.length) break;
+                
+                const forecast = data.list[forecastIndex];
+                const date = new Date(forecast.dt * 1000);
+                
+                // 格式化星期幾
+                const dayOptions = { weekday: 'long',month: 'long',day: 'numeric'};
+                let dayName = date.toLocaleDateString('Eng', dayOptions);
+               // if (i === 0) dayName = '';
+               // if (i === 1) dayName = '';
+               // if (i === 2) dayName = '';
+                
+                // 溫度
+                const temp = Math.round(forecast.main.temp);
+                
+                // 天氣圖標
+                const iconUrl = `https://openweathermap.org/img/wn/${forecast.weather[0].icon}@2x.png`;
+                
+                // 天氣描述
+                const description = forecast.weather[0].description;
+                
+                // 創建天氣卡片
+                const weatherCard = document.createElement('div');
+                weatherCard.className = 'forecast-day';
+                weatherCard.innerHTML = `
+                    <div class="forecast-date">${dayName}</div>
+                    <img class="weather-icon" src="${iconUrl}" alt="${description}">
+                    <div class="temp">${temp}°C</div>
+                    <div class="weather-desc">${description}</div>
+                `;
+				
+				
+				
+				
+				
+                
+                container.appendChild(weatherCard);
+            }
+        }
+		
+
+        
+        function displaySampleWeather() {
+            const container = document.getElementById('weather-forecast');
+            container.innerHTML = '';
+            
+            const sampleData = [
+                { day: '今天', date: '9/15', icon: '01d', temp: 28, desc: '晴天' },
+                { day: '明天', date: '9/16', icon: '02d', temp: 26, desc: '多雲' },
+                { day: '後天', date: '9/17', icon: '09d', temp: 24, desc: '小雨' },
+                { day: '週日', date: '9/18', icon: '03d', temp: 27, desc: '陰天' }
+            ];
+            
+            sampleData.forEach(data => {
+                const weatherCard = document.createElement('div');
+                weatherCard.className = 'forecast-day';
+                weatherCard.innerHTML = `
+                    <div class="forecast-date">${data.day} ${data.date}</div>
+                    <img class="weather-icon" src="https://openweathermap.org/img/wn/${data.icon}@2x.png" alt="${data.desc}">
+                    <div class="temp">${data.temp}°C</div>
+                    <div class="weather-desc">${data.desc}</div>
+                `;
+                container.appendChild(weatherCard);
+            });
+        }
+        
+        // 管理面板控制
+        document.getElementById('admin-btn').addEventListener('click', function() {
+            document.getElementById('admin-panel').style.display = 'block';
+            updatePromoList();
+            updateAnnouncementsAdmin();
+        });
+        
+        document.getElementById('close-btn').addEventListener('click', function() {
+            document.getElementById('admin-panel').style.display = 'none';
+        });
+        
+        // 標籤切換
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+        
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            updateSlideshow();
+            fetchWeather();
+            initEditButtons();
+            updateAnnouncementsDisplay();
+        });
+    </script>
+</body>
+</html>
